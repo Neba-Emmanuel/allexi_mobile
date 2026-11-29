@@ -107,6 +107,16 @@ Commit and push the updated workflow, helper, tests and EAS configuration before
 
 ## Android DEX optimization
 
+### Android startup and launcher resources
+
+This repository commits the native Android project. When changing icon, splash or native plugin configuration, run `npx expo prebuild --platform android --no-install` and review/commit the generated native resources, including newly added files. Changing only `app.json` does not update a build that uses the tracked native project. The activity must register `SplashScreenManager` before `super.onCreate`, and launcher resources include legacy, adaptive and monochrome variants.
+
+SQLite initialization shares one connection between parallel startup reads. Failed initialization closes its connection and permits retry without deleting the database. The startup error screen offers **Try again** to remount the providers. `npm run test:storage` checks initialization, retry and preservation of saved values using real SQLite through Node; this does not replace Android JNI/device testing.
+
+For an Android-only crash, test a release build with optimization enabled. With an authorized USB device connected, use `adb logcat -b crash -v threadtime`, reproduce the crash, and capture the exception for `com.allexi.bible`. Treat logs as private and redact unrelated app/account data before sharing. Do not clear app storage or uninstall as a troubleshooting step: existing annotations should be retained.
+
+### Release optimization
+
 Android release builds enable R8 minification and resource shrinking in `android/gradle.properties`, using `proguard-android-optimize.txt` in the app Gradle file. The Expo plugin `plugins/withAndroidOptimization.cjs` preserves these settings during prebuild. Debug builds retain their normal development behavior. React Native and Expo supply consumer keep rules for their native entry points; avoid adding package-wide keep rules without a demonstrated runtime need.
 
 Validate an optimized release before publishing: from `android/`, run `./gradlew :app:bundleRelease` (or `:app:assembleRelease` for a test APK). Smoke-test reading, chapter navigation, SQLite persistence, SecureStore and content refresh on a device. The local template uses debug signing; distribute through EAS production builds with the configured store credentials.

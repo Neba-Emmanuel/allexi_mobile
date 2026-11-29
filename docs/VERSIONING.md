@@ -7,14 +7,14 @@ Run these commands inside `allexi_mobile/`. The utility works on macOS, Windows 
 npm run version:bump
 
 # Increment the displayed patch version and both local build counters.
-npm run version:bump -- patch
+npm run version:patch
 
 # Other displayed-version increments.
-npm run version:bump -- minor
-npm run version:bump -- major
+npm run version:minor
+npm run version:major
 
 # Preview changes without writing any files.
-npm run version:bump -- patch --dry-run
+npm run version:patch -- --dry-run
 
 # Set an explicit version and higher platform counters.
 npm run version:bump -- --version 1.0.0 --ios-build 20 --android-code 25
@@ -25,6 +25,8 @@ npm run version:check
 ```
 
 A build-only bump changes, for example, version `0.1.0`, iOS build `1`, Android code `1` into version `0.1.0`, iOS build `2`, Android code `2`. A patch bump produces version `0.1.1` with those incremented counters. Each platform increments independently from the highest counter currently present in its local files. Build numbers do not reset on a new displayed version.
+
+For the current `0.1.0` app version, `version:patch` produces `0.1.1`, `version:minor` produces `0.2.0`, and `version:major` produces `1.0.0`. Run only the command matching the release you intend. The original `npm run version:bump -- patch` (or `minor`/`major`) commands remain available.
 
 The utility updates:
 

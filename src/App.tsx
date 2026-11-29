@@ -447,7 +447,7 @@ function Main({ showStatusBar }: { showStatusBar: boolean }) {
     </SafeAreaView>
   );
 }
-function Startup() {
+function Startup({ onRetry }: { onRetry: () => void }) {
   const s = useStore();
   const content = useContent();
   const [finished, setFinished] = useState(false);
@@ -492,6 +492,7 @@ function Startup() {
             >
               {error}
             </Text>
+            <Button icon="refresh-cw" onPress={onRetry}>Try again</Button>
           </SafeAreaView>
         ) : null}
       </View>
@@ -507,12 +508,14 @@ function Startup() {
 }
 
 export default function App() {
+  const [attempt, setAttempt] = useState(0);
+  const retry = useCallback(() => setAttempt(value => value + 1), []);
   return (
     <ErrorBoundary>
       <SafeAreaProvider>
-        <StoreProvider>
+        <StoreProvider key={attempt}>
           <ContentProvider>
-            <Startup />
+            <Startup onRetry={retry} />
           </ContentProvider>
         </StoreProvider>
       </SafeAreaProvider>
