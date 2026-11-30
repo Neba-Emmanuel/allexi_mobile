@@ -1,6 +1,15 @@
-const { withGradleProperties, withAppBuildGradle } = require('expo/config-plugins');
+const { withGradleProperties, withAppBuildGradle, withDangerousMod } = require('expo/config-plugins');
+const fs = require('node:fs/promises');
+const path = require('node:path');
+const { withSQLiteKeepRules } = require('./sqliteKeepRules.cjs');
 
 module.exports = function withAndroidOptimization(config) {
+  config = withDangerousMod(config, ['android', async mod => {
+    const file = path.join(mod.modRequest.platformProjectRoot, 'app', 'proguard-rules.pro');
+    const contents = await fs.readFile(file, 'utf8');
+    await fs.writeFile(file, withSQLiteKeepRules(contents));
+    return mod;
+  }]);
   config = withGradleProperties(config, mod => {
     for (const key of [
       'android.enableMinifyInReleaseBuilds',
