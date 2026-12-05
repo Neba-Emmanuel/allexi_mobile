@@ -27,7 +27,7 @@ export default function EditionPicker({
     {
       id: "allexi",
       name: readerEditionNames.allexi,
-      description: "Read the published Allexi text",
+      description: "An independent editorial adaptation of biblical passages",
     },
   ];
   return (
@@ -68,8 +68,8 @@ export default function EditionPicker({
         </Pressable>
       ))}
       <Txt muted style={{ fontSize: 12 }}>
-        Allexi passages appear as they are published. Unpublished passages are
-        identified clearly.
+        Allexi wording reflects its editors’ interpretations, rather than a
+        verbatim standard translation. Passages appear as they are published.
       </Txt>
     </Sheet>
   );

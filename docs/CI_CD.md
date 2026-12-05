@@ -117,6 +117,10 @@ For an Android-only crash, test a release build with optimization enabled. With 
 
 ### Release optimization
 
+The Android startup error `NativeDatabase.constructor` / `OpenDatabaseOptions` identifies failure converting JavaScript options through Expo's Kotlin reflection, before a database query runs. The targeted rules in `android/app/proguard-rules.pro` preserve the options class, record/field types and Kotlin metadata. `plugins/sqliteKeepRules.cjs` reapplies them during prebuild without replacing custom rules. This fix requires a new Android binary; it cannot repair an already installed native runtime through OTA.
+
+Verification on November 30, 2026: an arm64 release APK with R8 enabled installed on the Android emulator, passed SQLite initialization, saved the welcome preference and reached Home. The full release build was blocked downloading Google's `kotlin-compiler-31.12.0.jar`. The local smoke build excluded library annotation extraction and dependent lint tasks only; the production pipeline was not changed. Complete the normal release build and test on the affected physical device before promoting it publicly.
+
 Android release builds enable R8 minification and resource shrinking in `android/gradle.properties`, using `proguard-android-optimize.txt` in the app Gradle file. The Expo plugin `plugins/withAndroidOptimization.cjs` preserves these settings during prebuild. Debug builds retain their normal development behavior. React Native and Expo supply consumer keep rules for their native entry points; avoid adding package-wide keep rules without a demonstrated runtime need.
 
 Validate an optimized release before publishing: from `android/`, run `./gradlew :app:bundleRelease` (or `:app:assembleRelease` for a test APK). Smoke-test reading, chapter navigation, SQLite persistence, SecureStore and content refresh on a device. The local template uses debug signing; distribute through EAS production builds with the configured store credentials.
