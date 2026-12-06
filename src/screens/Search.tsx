@@ -172,7 +172,7 @@ export default function Search({ read }: { read: (p: Passage) => void }) {
             <Txt muted>
               No passages found. Try a different phrase or reference.
             </Txt>
-          ) : null
+          ) : undefined
         }
       />
     </View>

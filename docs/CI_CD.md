@@ -135,9 +135,13 @@ This declaration is for the current encryption usage; reassess it if custom encr
 
 ## Apple SDK warning ITMS-90725
 
-Apple's notice for build 2 reports the iOS 26.2 SDK and a new iOS 27 SDK requirement starting April 2027. This is separate from encryption compliance. The app is on Expo SDK 55, whose default EAS image uses Xcode 26.2. Expo warns that Xcode 27 images require the UIKit scene lifecycle and advises older Expo SDKs to use their SDK-specific image. Do not change only the iOS deployment target or blindly pin `latest`: neither is a tested SDK/native migration.
+Apple's notice for version 0.1.2, build 5 reports the iOS 26.2 SDK and an iOS 27 SDK requirement starting April 2027. The source now uses Expo SDK 58 and React Native 0.88, with production iOS builds pinned to `macos-tahoe-26.6-xcode-27.1`. This changes the build SDK; the minimum supported iOS version is separately 16.4.
 
-The remaining work is an Expo/native upgrade with scene support, then choosing a documented Xcode 27+ image and testing a signed device build before uploading. The encryption fix does not resolve or claim to resolve this SDK warning.
+The tracked iOS project adopts the UIKit scene lifecycle: `AppDelegate` provides the React Native factory, `SceneDelegate` extends `ExpoAppSceneDelegate`, and `Info.plist` declares the scene manifest. The old SDK 55 CLI Simulator patch has been removed because SDK 58 supports Device Hub. The Android native template and Expo modules were upgraded together; retain the app-specific SQLite reflection rules.
+
+Before store delivery, install Pods and test the new native build on iPhone and iPad. Use the normal iOS release workflow or `npm run release:ios`; EAS manages and increments the remote build number. Existing build 5 cannot be modified, and OTA cannot change its SDK. Verify the new IPA's `Payload/*.app/Info.plist` has `DTSDKName` beginning with `iphoneos27` (or later) and confirm Apple's processing result. Do not infer the compiled SDK from the deployment target. The content review rejection remains a separate issue.
+
+Validation on December 6, 2026: Expo 58.1.1 / React Native 0.88.1, updated Pods, TypeScript checks, 22 utility tests and web/iOS/Android JavaScript exports passed. An unsigned Release device build succeeded with local Xcode 27.2; its generated app plist reports `DTSDKName = iphoneos27.2`, minimum iOS 16.4 and device families 1 and 2. This was not a signed archive, physical-device test or store submission. Expo Doctor passes dependency compatibility; its two remaining findings concern tracked `.expo` state and the intentional tracked-native-project/config workflow. Android native compilation has not been revalidated for this SDK migration.
 
 References: [Apple encryption documentation](https://developer.apple.com/help/app-store-connect/manage-app-information/determine-and-upload-app-encryption-documentation/), [Expo build images and Xcode 27 compatibility](https://docs.expo.dev/build-reference/infrastructure/).
 

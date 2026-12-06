@@ -185,7 +185,7 @@ export default function AnimatedSplash({
         },
       ]}
     >
-      <StatusBar style="light" backgroundColor={palette.forest} />
+      <StatusBar style="light" />
       <View pointerEvents="none" style={styles.insetFrame} />
       <View pointerEvents="none" style={styles.topRule}>
         <View style={styles.rule} />
@@ -393,13 +393,13 @@ export default function AnimatedSplash({
 
 const styles = StyleSheet.create({
   root: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     zIndex: 100,
     backgroundColor: palette.forest,
     overflow: "hidden",
   },
   insetFrame: {
-    ...StyleSheet.absoluteFillObject,
+    ...StyleSheet.absoluteFill,
     margin: 18,
     borderWidth: 1,
     borderColor: "#D6BC7D12",

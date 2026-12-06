@@ -10,7 +10,7 @@ function alignPodTargets(contents) {
   }
   return contents.replace(endOfPostInstall, `
     ${marker}
-    minimum_target = Gem::Version.new(podfile_properties['ios.deploymentTarget'] || '15.1')
+    minimum_target = Gem::Version.new(podfile_properties['ios.deploymentTarget'] || '16.4')
     installer.pods_project.targets.each do |pod_target|
       pod_target.build_configurations.each do |build_config|
         current_target = build_config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] || '0'

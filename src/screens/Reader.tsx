@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from "react";
-import { View, Pressable, ScrollView } from "react-native";
+import { View, Pressable, ScrollView, type ScrollViewInstance } from "react-native";
 import type { Passage, Verse } from "../../shared/src/index";
 import { colors } from "../../shared/src/index";
 import { useStore } from "../lib/store";
@@ -32,7 +32,7 @@ export default function Reader({
 }) {
   const t = useTheme(),
     { preferences, records } = useStore(),
-    scroll = useRef<ScrollView>(null);
+    scroll = useRef<ScrollViewInstance>(null);
   useEffect(() => {
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [passage.book, passage.chapter]);

@@ -39,6 +39,7 @@
     "plugins": [
       "expo-sqlite",
       "expo-font",
+      "expo-status-bar",
       "expo-dev-client",
       "./plugins/withPodDeploymentTargets.cjs",
       "./plugins/withAndroidOptimization.cjs",
